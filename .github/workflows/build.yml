@@ -1,0 +1,30 @@
+name: Build patcher
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build patcher.m
+        run: |
+          clang \
+            -framework Foundation \
+            -ObjC \
+            patcher.m \
+            -o patcher
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: patcher-macos
+          path: patcher
